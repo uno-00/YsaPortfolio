@@ -133,6 +133,8 @@ export function ExperienceSection() {
             <div className="mt-8">
               <Link
                 href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-accent hover:text-foreground transition-colors duration-300"
               >
                 <Download className="h-4 w-4" />
