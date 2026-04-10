@@ -10,7 +10,7 @@ export function About() {
         <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-8 sm:text-3xl">
           About
         </h2>
-        <div className="rounded-lg border border-border bg-muted/30 p-8 sm:p-10 max-w-3xl">
+        <div className="rounded-none border border-border bg-muted/30 p-8 sm:p-10 max-w-3xl">
           <p className="text-foreground font-medium text-lg">Full Stack Developer</p>
           <p className="text-xs uppercase tracking-wider text-muted-foreground mt-1">
             Ysa Victorio

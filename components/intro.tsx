@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 
 export function Intro() {
   return (
-    <section className="border-b border-border relative min-h-screen flex flex-col items-center justify-center px-6">
+    <section className="relative min-h-screen flex flex-col items-center justify-center px-6">
       <div className="flex flex-col items-center text-center max-w-2xl">
         <p className="text-xs uppercase tracking-[0.2em] text-accent mb-5">
           Welcome
@@ -28,11 +28,13 @@ export function Intro() {
       </div>
       <a
         href="#about"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-1.5 cursor-pointer hover:text-foreground/80 transition-colors duration-300"
+        className="group absolute bottom-8 inset-x-0 mx-auto flex justify-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground cursor-pointer hover:text-foreground/80 transition-colors duration-300"
         aria-label="Scroll to content"
       >
-        Scroll to navigate
-        <ChevronDown className="h-3.5 w-3.5" />
+        <span className="relative motion-safe:animate-bounce">
+          <span>Scroll to navigate</span>
+          <ChevronDown className="absolute left-full ml-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />
+        </span>
       </a>
     </section>
   );

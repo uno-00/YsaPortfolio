@@ -34,6 +34,43 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  :is(a, button, input, textarea, select) {
+    transition:
+      color 220ms ease,
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      transform 220ms ease;
+  }
+
+  :is(a, button, input, textarea, select):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--accent) / 0.45);
+  }
+
+  /* Global text hover treatment across the site */
+  main :is(h1, h2, h3, h4, h5, h6, p, span, a, li, label, small, strong, em) {
+    transition:
+      color 220ms ease,
+      text-shadow 220ms ease;
+  }
+
+  main :is(h1, h2, h3, h4, h5, h6, p, span, a, li, label, small, strong, em):hover {
+    color: hsl(var(--accent));
+    text-shadow: 0 0 14px hsl(var(--accent) / 0.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    main :is(h1, h2, h3, h4, h5, h6, p, span, a, li, label, small, strong, em) {
+      transition: none;
+    }
+  }
 }
 
 /* Subtle grid pattern for dark mode */
@@ -46,8 +83,63 @@
   background-size: 32px 32px;
 }
 
+/* Lightweight custom scrollbar polish */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--accent) / 0.55) hsl(var(--muted));
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--accent) / 0.55);
+  border: 2px solid hsl(var(--muted));
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@keyframes revealWordBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.scroll-reveal-word {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  will-change: transform, opacity;
+}
+
+.scroll-reveal-word.is-visible {
+  animation: revealWordBounce 620ms var(--reveal-delay, 0ms)
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-word,
+  .scroll-reveal-word.is-visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }

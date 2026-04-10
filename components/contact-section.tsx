@@ -9,7 +9,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative min-h-[75vh] flex flex-col justify-center px-6 py-24 sm:py-32 overflow-hidden border-t border-border scroll-mt-24"
+      className="relative min-h-[75vh] flex flex-col justify-center px-6 py-24 sm:py-32 overflow-hidden scroll-mt-24"
     >
       <ContactBackground />
       <div

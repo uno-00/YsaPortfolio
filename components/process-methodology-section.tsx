@@ -62,7 +62,7 @@ export function ProcessMethodologySection() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
 
   return (
-    <section id="process" className="border-b border-border py-24 sm:py-32 scroll-mt-24">
+    <section id="process" className="py-24 sm:py-32 scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2 text-left">
           Development workflow
@@ -89,7 +89,7 @@ export function ProcessMethodologySection() {
               >
                 <div
                   className={cn(
-                    "rounded-xl border-2 bg-muted/30 p-5 flex flex-col min-h-[240px] cursor-pointer overflow-hidden",
+                    "rounded-none border-2 bg-muted/30 p-5 flex flex-col min-h-[240px] cursor-pointer overflow-hidden",
                     "transition-[border-color,box-shadow,background-color] duration-300 ease-out",
                     isHovered ? "border-accent" : "border-border hover:border-muted-foreground/40"
                   )}
@@ -158,7 +158,7 @@ export function ProcessMethodologySection() {
                 )}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <p className="text-sm text-muted-foreground leading-relaxed text-left pt-2 border-t border-border/50">
+                      <p className="text-sm text-muted-foreground leading-relaxed text-left pt-2">
                         {step.detail}
                       </p>
                       <div className="mt-4 flex flex-wrap gap-2">

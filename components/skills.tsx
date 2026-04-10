@@ -45,7 +45,7 @@ export function Skills() {
             <div
               key={card.title}
               className={cn(
-                "rounded-lg border p-6 bg-muted/30 transition-colors",
+                "rounded-none border p-6 bg-muted/30 transition-colors",
                 card.highlight
                   ? "border-accent border-l-4 border-l-accent"
                   : "border-border hover:border-muted-foreground/30"

@@ -2,35 +2,59 @@
 
 import { useEffect, useRef, useCallback, useState } from "react";
 
-const PARTICLE_COUNT = 90;
-const CONNECT_DISTANCE = 150;
-const PARTICLE_RADIUS = 1.2;
-const LINE_OPACITY = 0.14;
-const DOT_OPACITY = 0.55;
+const SYNTAX_COUNT = 42;
 const SCROLL_INFLUENCE = 0.8;
 const FRICTION = 0.97;
-const DRIFT = 0.15;
+const DRIFT = 0.06;
+const REPEL_RADIUS = 170;
+const REPEL_FORCE = 16;
 
-interface Particle {
+const SYNTAX_TOKENS = [
+  "const",
+  "let",
+  "function()",
+  "=>",
+  "return",
+  "if () {}",
+  "{ }",
+  "[ ]",
+  "</>",
+  "useState()",
+  "useEffect()",
+  "await",
+  "async",
+  "map()",
+  "props",
+  "className",
+  "interface",
+  "type",
+  "import",
+];
+
+interface SyntaxNode {
   x: number;
   y: number;
   vx: number;
   vy: number;
   baseX: number;
   baseY: number;
+  label: string;
+  size: number;
+  alpha: number;
 }
 
 export function ParticleNetwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const particlesRef = useRef<Particle[]>([]);
+  const particlesRef = useRef<SyntaxNode[]>([]);
   const scrollVelocityRef = useRef({ x: 0, y: 0 });
+  const mouseRef = useRef({ x: -9999, y: -9999, active: false });
   const lastScrollRef = useRef(0);
   const rafRef = useRef<number>(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const initParticles = useCallback((width: number, height: number) => {
-    const particles: Particle[] = [];
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const particles: SyntaxNode[] = [];
+    for (let i = 0; i < SYNTAX_COUNT; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -38,6 +62,9 @@ export function ParticleNetwork() {
         vy: 0,
         baseX: Math.random() * width,
         baseY: Math.random() * height,
+        label: SYNTAX_TOKENS[i % SYNTAX_TOKENS.length],
+        size: 12 + Math.random() * 6,
+        alpha: 0.24 + Math.random() * 0.24,
       });
     }
     return particles;
@@ -87,6 +114,16 @@ export function ParticleNetwork() {
       scrollVelocityRef.current.x = 0;
     };
 
+    const handleMouseMove = (event: MouseEvent) => {
+      mouseRef.current.x = event.clientX;
+      mouseRef.current.y = event.clientY;
+      mouseRef.current.active = true;
+    };
+
+    const handleMouseLeave = () => {
+      mouseRef.current.active = false;
+    };
+
     let lastTime = 0;
     const animate = (time: number) => {
       rafRef.current = requestAnimationFrame(animate);
@@ -95,12 +132,27 @@ export function ParticleNetwork() {
 
       const sv = scrollVelocityRef.current;
       particles.forEach((p, i) => {
+        const mx = mouseRef.current.x;
+        const my = mouseRef.current.y;
+        if (mouseRef.current.active) {
+          const dx = p.x - mx;
+          const dy = p.y - my;
+          const dist = Math.hypot(dx, dy);
+          if (dist < REPEL_RADIUS) {
+            const force = ((REPEL_RADIUS - dist) / REPEL_RADIUS) * REPEL_FORCE;
+            const nx = dx / (dist || 1);
+            const ny = dy / (dist || 1);
+            p.vx += nx * force * 0.08;
+            p.vy += ny * force * 0.08;
+          }
+        }
+
         p.vx += sv.x * 0.02;
         p.vy += sv.y * 0.02;
         p.vx += (p.baseX - p.x) * 0.002;
         p.vy += (p.baseY - p.y) * 0.002;
-        p.vx += (Math.sin(time * 0.0005 + i) * DRIFT);
-        p.vy += (Math.cos(time * 0.0004 + i * 1.1) * DRIFT);
+        p.vx += Math.sin(time * 0.0005 + i) * DRIFT;
+        p.vy += Math.cos(time * 0.0004 + i * 1.1) * DRIFT;
         p.vx *= FRICTION;
         p.vy *= FRICTION;
         p.x += p.vx * dt;
@@ -115,30 +167,10 @@ export function ParticleNetwork() {
 
       ctx.clearRect(0, 0, width, height);
 
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < CONNECT_DISTANCE) {
-            const alpha = (1 - dist / CONNECT_DISTANCE) * LINE_OPACITY;
-            ctx.strokeStyle = `rgba(147, 197, 253, ${alpha})`;
-            ctx.lineWidth = 0.6;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-
       particles.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, PARTICLE_RADIUS, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 232, 240, ${DOT_OPACITY})`;
-        ctx.fill();
+        ctx.font = `${p.size}px ${"var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"}`;
+        ctx.fillStyle = `rgba(226, 232, 240, ${p.alpha})`;
+        ctx.fillText(p.label, p.x, p.y);
       });
     };
 
@@ -146,11 +178,15 @@ export function ParticleNetwork() {
     lastScrollRef.current = window.scrollY;
     window.addEventListener("resize", resize);
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("mouseout", handleMouseLeave);
     rafRef.current = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseout", handleMouseLeave);
       cancelAnimationFrame(rafRef.current);
     };
   }, [initParticles, reducedMotion]);

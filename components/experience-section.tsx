@@ -15,6 +15,20 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
+    title: "Freelance Web Developer (Direct Client)",
+    subtitle: "Direct Client",
+    description:
+      "Freelance Web Developer with 3 years of experience delivering production-ready, scalable web applications for direct clients. Proven track record of owning end-to-end development from requirements to deployment while writing clean, maintainable code and building high-performance, user-focused interfaces.",
+    year: "2023-2026",
+    tags: [
+      "Freelance",
+      "Web Development",
+      "Scalable Apps",
+      "End-to-End Delivery",
+      "UI/UX",
+    ],
+  },
+  {
     title: "IT Intern",
     subtitle: "KMA Business solutions OPC",
     description:
@@ -82,7 +96,6 @@ const experiences: ExperienceItem[] = [
 ];
 
 export function ExperienceSection() {
-  const [hovered, setHovered] = useState<number | null>(null);
   const [visible, setVisible] = useState<Set<number>>(() => new Set());
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -112,7 +125,7 @@ export function ExperienceSection() {
   }, [items.length]);
 
   return (
-    <section id="experience" className="border-b border-border py-24 sm:py-32 scroll-mt-24">
+    <section id="experience" className="py-24 sm:py-32 scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.6fr] lg:items-start">
           <div className="relative">
@@ -147,7 +160,6 @@ export function ExperienceSection() {
             <div className="absolute left-3 top-0 bottom-0 w-px bg-border/60" />
             <div className="flex flex-col gap-6">
               {items.map((item, idx) => {
-                const isHovered = hovered === idx;
                 const isVisible = visible.has(idx);
 
                 return (
@@ -157,8 +169,6 @@ export function ExperienceSection() {
                       itemRefs.current[idx] = el;
                     }}
                     data-index={idx}
-                    onMouseEnter={() => setHovered(idx)}
-                    onMouseLeave={() => setHovered(null)}
                     className={cn(
                       "relative pl-10 transition-[transform,opacity,filter] duration-700 ease-out",
                       isVisible
@@ -167,34 +177,15 @@ export function ExperienceSection() {
                     )}
                     style={{ transitionDelay: `${Math.min(idx * 90, 300)}ms` }}
                   >
+                    <span className="absolute left-3 top-[30px] h-px w-5 bg-border/70" aria-hidden />
                     <div className="absolute left-[9px] top-7 h-3 w-3 rounded-sm bg-accent/80 shadow-[0_0_0_2px_hsl(var(--background)),0_0_18px_hsl(var(--accent)/0.35)]" />
-                    <div
-                      className={cn(
-                        "rounded-xl border-2 bg-muted/20 p-6 transition-[border-color,box-shadow] duration-300 ease-out",
-                        isHovered
-                          ? "border-accent"
-                          : "border-border hover:border-muted-foreground/40"
-                      )}
-                      style={
-                        isHovered
-                          ? {
-                              boxShadow:
-                                "0 0 0 2px hsl(var(--accent)), 0 0 24px hsl(var(--accent) / 0.25)",
-                            }
-                          : { boxShadow: "none" }
-                      }
-                    >
+                    <div className="py-2">
                       <div className="flex items-start justify-between gap-6">
                         <div>
                           <p className="text-lg font-semibold tracking-tight text-foreground">
                             {item.title}
                           </p>
-                          <p
-                            className={cn(
-                              "mt-1 text-sm transition-colors duration-300",
-                              isHovered ? "text-accent" : "text-muted-foreground"
-                            )}
-                          >
+                          <p className="mt-1 text-sm text-muted-foreground">
                             {item.subtitle}
                           </p>
                         </div>
@@ -211,7 +202,7 @@ export function ExperienceSection() {
                         {item.tags.map((t) => (
                           <span
                             key={t}
-                            className="text-[10px] uppercase tracking-wider text-accent/90 bg-accent/10 border border-accent/20 rounded-sm px-2 py-1"
+                            className="text-[10px] uppercase tracking-wider text-accent/90 bg-accent/10 border border-accent/20 rounded-none px-2 py-1"
                           >
                             {t}
                           </span>

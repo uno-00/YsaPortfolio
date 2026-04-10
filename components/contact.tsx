@@ -23,7 +23,7 @@ export function Contact() {
         <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-8 sm:text-3xl">
           Contact
         </h2>
-        <div className="rounded-lg border border-border bg-muted/30 p-8 sm:p-10 max-w-lg">
+        <div className="rounded-none border border-border bg-muted/30 p-8 sm:p-10 max-w-lg">
           <p className="text-muted-foreground mb-6">
             Reach out via email or use the form below.
           </p>

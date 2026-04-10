@@ -30,13 +30,10 @@ export function ArchitectureSection() {
   const [hoveredCard, setHoveredCard] = useState<CardId>(null);
 
   return (
-    <section id="about" className="border-b border-border py-24 sm:py-32 scroll-mt-24">
+    <section id="about" className="py-24 sm:py-32 scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-8 lg:grid-cols-[1fr_2fr] mb-16">
           <div className="transition-colors hover:text-foreground/95">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
-              Architecture
-            </p>
             <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Inside The System
             </h2>
@@ -50,7 +47,7 @@ export function ArchitectureSection() {
           {/* Profile card */}
           <div
             className={cn(
-              "rounded-2xl border-2 bg-muted/30 p-8 sm:p-10 flex flex-col min-h-[360px] sm:min-h-[380px] transition-colors duration-300 ease-out cursor-default",
+              "rounded-none border-2 bg-muted/30 p-8 sm:p-10 flex flex-col min-h-[360px] sm:min-h-[380px] transition-colors duration-300 ease-out cursor-default",
               "border-border hover:bg-muted/40"
             )}
           >
@@ -104,15 +101,15 @@ export function ArchitectureSection() {
               ))}
             </div>
             <div className="mt-8 pt-6 border-t border-border grid grid-cols-3 gap-4">
-              <div className="rounded-lg border border-border bg-muted/50 py-4 px-3 text-center transition-all hover:border-accent/50 hover:bg-muted">
+              <div className="rounded-none border border-border bg-muted/50 py-4 px-3 text-center transition-all hover:border-accent/50 hover:bg-muted">
                 <p className="text-2xl font-semibold tabular-nums text-foreground">03</p>
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-0.5">Years</p>
               </div>
-              <div className="rounded-lg border border-border bg-muted/50 py-4 px-3 text-center transition-all hover:border-accent/50 hover:bg-muted">
+              <div className="rounded-none border border-border bg-muted/50 py-4 px-3 text-center transition-all hover:border-accent/50 hover:bg-muted">
                 <p className="text-2xl font-semibold tabular-nums text-foreground">12</p>
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-0.5">Projects</p>
               </div>
-              <div className="rounded-lg border border-border bg-muted/50 py-4 px-3 text-center transition-all hover:border-accent/50 hover:bg-muted">
+              <div className="rounded-none border border-border bg-muted/50 py-4 px-3 text-center transition-all hover:border-accent/50 hover:bg-muted">
                 <p className="text-2xl font-semibold tabular-nums text-foreground">100%</p>
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-0.5">Uptime</p>
               </div>
@@ -131,7 +128,7 @@ export function ArchitectureSection() {
             {/* Contact / Location card */}
             <div
               className={cn(
-                "rounded-xl border-2 bg-muted/30 p-6 sm:p-8 flex flex-col relative transition-colors duration-300 ease-out cursor-default",
+                "rounded-none border-2 bg-muted/30 p-6 sm:p-8 flex flex-col relative transition-colors duration-300 ease-out cursor-default",
                 "border-border hover:bg-muted/40"
               )}
             >
@@ -190,7 +187,7 @@ export function ArchitectureSection() {
             {/* Connect card - separate */}
             <div
               className={cn(
-                "rounded-xl border-2 bg-muted/30 p-6 flex flex-col transition-colors duration-300 ease-out cursor-default",
+                "rounded-none border-2 bg-muted/30 p-6 flex flex-col transition-colors duration-300 ease-out cursor-default",
                 "border-border hover:bg-muted/40"
               )}
             >

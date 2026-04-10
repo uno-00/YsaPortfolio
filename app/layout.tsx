@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ParticleNetwork } from "@/components/particle-network";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ParticleNetwork />
+          <ScrollReveal />
           <div className="relative z-10">{children}</div>
         </ThemeProvider>
       </body>

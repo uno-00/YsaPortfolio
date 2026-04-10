@@ -30,7 +30,7 @@ export function ExpertiseSection() {
   const [hoveredTitle, setHoveredTitle] = useState<string | null>(null);
 
   return (
-    <section id="expertise" className="border-b border-border py-24 sm:py-32 scroll-mt-24">
+    <section id="expertise" className="py-24 sm:py-32 scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2 text-center sm:text-left">
           Full stack mastery
@@ -48,7 +48,7 @@ export function ExpertiseSection() {
               <div
                 key={card.title}
                 className={cn(
-                  "rounded-xl border-2 bg-muted/30 p-6 flex flex-col min-h-[200px] transition-[border-color,box-shadow] duration-300 ease-out cursor-default",
+                  "rounded-none border-2 bg-muted/30 p-6 flex flex-col min-h-[200px] transition-[border-color,box-shadow] duration-300 ease-out cursor-default",
                   isHovered ? "border-accent" : "border-border hover:border-muted-foreground/40"
                 )}
                 style={
